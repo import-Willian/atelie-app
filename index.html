@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -8,17 +9,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon" href="assets/img/pincel.png" type="image/x-icon">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <!-- Preloader Escuro -->
   <div id="preloader" class="preloader">
     <div class="preloader-conteudo">
       <span class="preloader-logo">Livia Nicoly</span>
-      <div class="preloader-barra"><div id="preloader-progresso"></div></div>
+      <div class="preloader-barra">
+        <div id="preloader-progresso"></div>
+      </div>
     </div>
   </div>
 
@@ -26,7 +32,7 @@
   <header class="header-topo">
     <!-- Logo / Assinatura volta para a página inicial -->
     <a href="index.html" class="logo-artista" aria-label="Página inicial">
-      <span class="assinatura-texto">Aqui vai seu logo me amor</span>
+      <span class="assinatura-texto"><img class="logo-header" src="assets/img/pincel.png" alt="icone temporario"></span>
     </a>
 
     <!-- Navegação Desktop para Páginas Separadas -->
@@ -62,17 +68,12 @@
   <!-- Palco Principal Limpo (Apenas a Imagem Única 5000 x 1080px) -->
   <main class="viewport" id="viewport">
     <div class="mural" id="mural">
-      <img 
-        src="assets/img/mural.jpeg" 
-        alt="Mural panorâmico de ilustrações" 
-        class="mural-imagem-unica"
-        width="5000" 
-        height="1080"
-        fetchpriority="high"
-      >
+      <img src="assets/img/mural.jpeg" alt="Mural panorâmico de ilustrações" class="mural-imagem-unica" width="5000"
+        height="1080" fetchpriority="high">
     </div>
   </main>
 
   <script src="js/app.js"></script>
 </body>
+
 </html>

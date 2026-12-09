@@ -5,6 +5,10 @@
   --destaque: #e08e6d;
 }
 
+.logo-header{
+    width: 3vw;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -297,3 +301,4 @@ html, body {
     gap: 16px;
   }
 }
+
