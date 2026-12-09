@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Livia Nicoly — Ilustração & Portfólio</title>
+  <meta name="description" content="Portfólio interativo de ilustração.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Preloader Escuro -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-conteudo">
+      <span class="preloader-logo">Seu Nome</span>
+      <div class="preloader-barra"><div id="preloader-progresso"></div></div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Minimalista -->
+  <header class="header-topo">
+    <!-- Logo / Assinatura volta para a página inicial -->
+    <a href="index.html" class="logo-artista" aria-label="Página inicial">
+      <span class="assinatura-texto">Aqui vai seu logo me amor</span>
+    </a>
+
+    <!-- Navegação Desktop para Páginas Separadas -->
+    <div class="header-direita">
+      <nav class="nav-desktop">
+        <a href="galeria.html" class="nav-link">galeria</a>
+        <a href="sobre.html" class="nav-link">sobre</a>
+        <a href="social.html" class="nav-link">social</a>
+      </nav>
+
+      <!-- Botão Hambúrguer (Apenas Mobile) -->
+      <button class="btn-menu-mobile" id="btn-menu-mobile" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Gaveta do Menu Mobile -->
+  <div class="menu-mobile-overlay" id="menu-mobile-overlay">
+    <nav class="nav-mobile">
+      <a href="works.html" class="nav-link-mobile">works</a>
+      <a href="press.html" class="nav-link-mobile">press</a>
+      <a href="about.html" class="nav-link-mobile">about</a>
+    </nav>
+    <div class="redes-mobile">
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:contato@seudominio.com">E-mail</a>
+    </div>
+  </div>
+
+  <!-- Palco Principal Limpo (Apenas a Imagem Única 5000 x 1080px) -->
+  <main class="viewport" id="viewport">
+    <div class="mural" id="mural">
+      <img 
+        src="assets/img/mural.jpeg" 
+        alt="Mural panorâmico de ilustrações" 
+        class="mural-imagem-unica"
+        width="5000" 
+        height="1080"
+        fetchpriority="high"
+      >
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
