@@ -1,3 +1,15 @@
+//  Preloader
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  const barra = document.getElementById('preloader-progresso');
+  barra.style.width = '100%';
+  setTimeout(() => preloader.classList.add('oculto'), 600);
+});
+
+window.addEventListener('resize', () => {
+  scrollAlvo = limitarScroll(scrollAlvo);
+});
+
 // 1. Menu Mobile
 const btnMenuMobile = document.getElementById('btn-menu-mobile');
 const menuMobileOverlay = document.getElementById('menu-mobile-overlay');

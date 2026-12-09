@@ -1,18 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Works — Seu Nome</title>
+  <title>Galeria - Livia Nicoly</title>
   <meta name="description" content="Galeria de ilustrações, capas e projetos visuais.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="css/galeria.css">
 </head>
+
 <body>
+
+  <!-- Preloader Escuro -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-conteudo">
+      <span class="preloader-logo">Livia Nicoly</span>
+      <div class="preloader-barra">
+        <div id="preloader-progresso"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Cabeçalho Minimalista (Mesmo da página inicial, com "works" ativo) -->
   <header class="header-topo">
@@ -48,24 +62,25 @@
 
   <!-- Conteúdo Principal -->
   <main class="container-works">
-    
+
     <!-- Barra Lateral / Topo de Categorias (Inspirado nas categorias da referência) -->
     <aside class="sidebar-works">
       <h1 class="titulo-pagina">Galeria</h1>
-      <p class="subtitulo-pagina">Seleção de ilustrações autorais, com tinta acrilica, aquarela, digitais e muito mais.</p>
+      <p class="subtitulo-pagina">Seleção de ilustrações autorais, com tinta acrilica, aquarela, digitais e muito mais.
+      </p>
 
       <nav class="filtros-categoria" aria-label="Filtrar trabalhos">
         <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
-        <button class="filtro-btn" data-filtro="ilustracoes">Digitais</button>
-        <button class="filtro-btn" data-filtro="Acrilica">Acrilica</button>
-        <button class="filtro-btn" data-filtro="Aquarela">Aquarela</button>
+        <button class="filtro-btn" data-filtro="Ilustracoes">Digitais</button>
+        <button class="filtro-btn" data-filtro="Tradicional">Tradicional</button>
       </nav>
     </aside>
 
     <!-- Galeria Masonry (Encaixe automático sem cortar proporções) -->
     <section class="galeria-masonry" id="galeria-masonry">
-      
-      <article class="obra-item" data-categoria="ilustracoes" data-titulo="Dragão Chines" data-info="Ilustração Digital • 2026">
+
+      <article class="obra-item" data-categoria="Ilustracoes" data-titulo="Dragão Chines"
+        data-info="Ilustração Digital • 2026">
         <img src="assets/obras/obra 1.jpeg" alt="Dragão Chines" loading="lazy">
         <div class="obra-legenda">
           <h3>O Dragão Chines</h3>
@@ -73,7 +88,7 @@
         </div>
       </article>
 
-      <article class="obra-item" data-categoria="ilustracoes" data-titulo="A dama" data-info="Ilustração Digital 2026">
+      <article class="obra-item" data-categoria="Ilustracoes" data-titulo="A dama" data-info="Ilustração Digital 2026">
         <img src="assets/obras/obra 2.jpeg" alt="a dama" loading="lazy">
         <div class="obra-legenda">
           <h3>A dama</h3>
@@ -81,7 +96,8 @@
         </div>
       </article>
 
-      <article class="obra-item" data-categoria="ilustracoes" data-titulo="Fragmentos" data-info="Ilustração Digital • 2026">
+      <article class="obra-item" data-categoria="Ilustracoes" data-titulo="Fragmentos"
+        data-info="Ilustração Digital • 2026">
         <img src="assets/obras/obra 3.jpeg" alt="Ilustração Fragmentos" loading="lazy">
         <div class="obra-legenda">
           <h3>A Bruxa</h3>
@@ -89,7 +105,8 @@
         </div>
       </article>
 
-      <article class="obra-item" data-categoria="ilustracoes" data-titulo="Creation" data-info="Ilustração Digital • 2025">
+      <article class="obra-item" data-categoria="Ilustracoes" data-titulo="Creation"
+        data-info="Ilustração Digital • 2025">
         <img src="assets/obras/obra 4.jpeg" alt="Capa Creation" loading="lazy">
         <div class="obra-legenda">
           <h3>Creation</h3>
@@ -97,7 +114,8 @@
         </div>
       </article>
 
-      <article class="obra-item" data-categoria="ilustracoes" data-titulo="a India" data-info="Ilustração Digital • 2025">
+      <article class="obra-item" data-categoria="Ilustracoes" data-titulo="a India"
+        data-info="Ilustração Digital • 2025">
         <img src="assets/obras/obra 5.jpeg" alt="Capa The Lost Keepers" loading="lazy">
         <div class="obra-legenda">
           <h3>a India</h3>
@@ -105,7 +123,8 @@
         </div>
       </article>
 
-      <article class="obra-item" data-categoria="ilustracoes" data-titulo="Sol Interior" data-info="Ilustração Digital • 2025">
+      <article class="obra-item" data-categoria="Ilustracoes" data-titulo="Sol Interior"
+        data-info="Ilustração Digital • 2025">
         <img src="assets/obras/obra 6.jpeg" alt="Ilustração Sol Interior" loading="lazy">
         <div class="obra-legenda">
           <h3>Sol Interior</h3>
@@ -130,4 +149,5 @@
 
   <script src="js/galeria.js"></script>
 </body>
+
 </html>

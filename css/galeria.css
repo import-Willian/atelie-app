@@ -481,3 +481,47 @@ html, body {
 .logo-header{
     width: 3vw;
 }
+
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-principal);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.preloader.oculto {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-conteudo {
+  text-align: center;
+  width: 220px;
+}
+
+.preloader-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 26px;
+  color: var(--texto-principal);
+}
+
+.preloader-barra {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+#preloader-progresso {
+  height: 100%;
+  width: 0%;
+  background: var(--destaque);
+  transition: width 0.3s ease;
+}
