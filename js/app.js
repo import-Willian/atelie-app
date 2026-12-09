@@ -25,7 +25,7 @@ window.addEventListener('load', () => {
   const preloader = document.getElementById('preloader');
   const barra = document.getElementById('preloader-progresso');
   barra.style.width = '100%';
-  setTimeout(() => preloader.classList.add('oculto'), 350);
+  setTimeout(() => preloader.classList.add('oculto'), 600);
 });
 
 window.addEventListener('resize', () => {
