@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e0e0f">
+  <title>Ateliê Studio — Livia Nicoly</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/img/pincel.png">
+  <link rel="shortcut icon" href="assets/img/pincel.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+  <header class="header-topo">
+    <div class="header-esquerda">
+      <a class="logo-artista" aria-label="Voltar ao site">
+        <img class="logo-header" src="assets/img/pincel.png" alt="Livia Nicoly">
+      </a>
+      <span class="badge-studio">Ateliê Studio</span>
+    </div>
+
+    <div class="header-direita">
+      <a href="https://livia-nicoly-portifolio.vercel.app/galeria.html" target="_blank" class="nav-link">abrir galeria ↗</a>
+      <button id="btn-sair" class="btn-sair escondido">Sair</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+
+    <!-- TELA 1: LOGIN -->
+    <section id="tela-login" class="login-wrapper">
+      <div class="card-admin login-card">
+        <span class="eyebrow">Área Restrita</span>
+        <h1 class="titulo-admin">Acesso ao Ateliê</h1>
+        <p class="desc-admin">Entre com suas credenciais para gerenciar o acervo do portfólio.</p>
+
+        <form id="form-login" class="form-admin">
+          <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" required placeholder="artista@dominio.com" autocomplete="email">
+          </div>
+
+          <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" required placeholder="••••••••" autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn-primario" id="btn-entrar">Entrar no Estúdio</button>
+          <p id="login-erro" class="msg-feedback erro"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 2: DASHBOARD STUDIO -->
+    <section id="tela-painel" class="dashboard-wrapper escondido">
+
+      <!-- Barra de Métricas -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-label">Total no Acervo</span>
+          <strong class="stat-valor" id="stat-total">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Ilustração Digital</span>
+          <strong class="stat-valor" id="stat-digital">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Arte Tradicional</span>
+          <strong class="stat-valor" id="stat-tradicional">0</strong>
+        </div>
+      </div>
+
+      <div class="painel-grid">
+
+        <!-- COLUNA ESQUERDA: PUBLICAR NOVA OBRA -->
+        <div class="card-admin">
+          <div class="card-topo">
+            <div>
+              <span class="eyebrow">Novo Registro</span>
+              <h1 class="titulo-admin">Publicar Ilustração</h1>
+            </div>
+          </div>
+
+          <form id="form-obra" class="form-admin">
+            <label class="area-upload" for="obra-arquivo" id="area-upload">
+              <input type="file" id="obra-arquivo" accept="image/*" required hidden>
+              <div id="preview-wrapper" class="preview-wrapper escondido">
+                <img id="preview-img" class="preview-img" alt="Pré-visualização">
+                <span class="preview-trocar">Toque para trocar a imagem</span>
+              </div>
+              <div id="upload-placeholder">
+                <div class="upload-circulo">+</div>
+                <p>Arraste o desenho ou toque para escolher</p>
+                <small>JPG, PNG ou WebP • Compressão automática</small>
+              </div>
+            </label>
+
+            <div class="campo">
+              <label for="obra-titulo">Título da obra</label>
+              <input type="text" id="obra-titulo" required placeholder="Ex: O Dragão Chinês">
+            </div>
+
+            <div class="linha-dupla">
+              <div class="campo">
+                <label for="obra-ano">Ano</label>
+                <input type="number" id="obra-ano" required min="1990" max="2099">
+              </div>
+
+              <div class="campo">
+                <label for="obra-categoria">Técnica / Categoria</label>
+                <select id="obra-categoria" required>
+                  <option value="Digital">Digital</option>
+                  <option value="Tradicional">Tradicional</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="barra-progresso-box" class="progresso-box escondido">
+              <div class="progresso-trilha">
+                <div id="barra-progresso-fill" class="progresso-fill"></div>
+              </div>
+              <span id="progresso-texto" class="progresso-texto">Otimizando imagem...</span>
+            </div>
+
+            <button type="submit" class="btn-primario" id="btn-publicar">Publicar na Galeria</button>
+          </form>
+        </div>
+
+        <!-- COLUNA DIREITA: GERENCIAR ACERVO -->
+        <div class="card-admin">
+          <div class="card-topo">
+            <div>
+              <span class="eyebrow">Catálogo</span>
+              <h2 class="titulo-admin">Obras Publicadas</h2>
+            </div>
+          </div>
+
+          <div class="ferramentas-lista">
+            <input type="search" id="busca-admin" class="input-busca" placeholder="Buscar por título...">
+            <div class="tabs-admin" id="tabs-admin">
+              <button type="button" class="tab-btn ativo" data-cat="todos">Todas</button>
+              <button type="button" class="tab-btn" data-cat="Digital">Digital</button>
+              <button type="button" class="tab-btn" data-cat="Tradicional">Tradicional</button>
+            </div>
+          </div>
+
+          <div id="lista-obras-admin" class="lista-obras-admin"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE EDIÇÃO -->
+  <div id="modal-editar" class="modal-overlay escondido" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Editar Obra</h3>
+        <button type="button" id="modal-fechar" class="btn-icone" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="form-editar" class="form-admin">
+        <input type="hidden" id="edit-id">
+        <div class="campo">
+          <label for="edit-titulo">Título da obra</label>
+          <input type="text" id="edit-titulo" required>
+        </div>
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="edit-ano">Ano</label>
+            <input type="number" id="edit-ano" required min="1990" max="2099">
+          </div>
+          <div class="campo">
+            <label for="edit-categoria">Categoria</label>
+            <select id="edit-categoria" required>
+              <option value="Digital">Digital</option>
+              <option value="Tradicional">Tradicional</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-acoes">
+          <button type="button" id="modal-cancelar" class="btn-secundario">Cancelar</button>
+          <button type="submit" id="btn-salvar-edicao" class="btn-primario">Salvar Alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>
