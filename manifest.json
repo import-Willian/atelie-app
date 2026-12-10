@@ -1,15 +1,19 @@
 {
-  "name": "Ateliê Livia Nicoly",
-  "short_name": "Ateliê",
+  "id": "/admin.html",
+  "name": "Ateliê Studio — Livia Nicoly",
+  "short_name": "Ateliê Studio",
   "start_url": "/admin.html",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0e0e0f",
   "theme_color": "#0e0e0f",
   "icons": [
     {
-      "src": "assets/img/pincel.png",
+      "src": "/assets/img/pincel.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
