@@ -1,0 +1,233 @@
+.admin-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.escondido {
+  display: none !important;
+}
+
+#tela-login {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.painel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.card-admin {
+  background: var(--bg-card);
+  border: 1px solid var(--borda-sutil);
+  padding: 32px;
+}
+
+.titulo-admin {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--destaque);
+  margin-bottom: 6px;
+}
+
+.desc-admin {
+  font-size: 13px;
+  color: var(--texto-secundario);
+  margin-bottom: 24px;
+}
+
+.form-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  letter-spacing: 0.03em;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--borda-sutil);
+  color: var(--texto-principal);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--destaque);
+}
+
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 14px;
+}
+
+/* Área de Upload */
+.area-upload {
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  background: var(--bg-input);
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  padding: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.area-upload:hover {
+  border-color: var(--destaque);
+}
+
+.upload-icone {
+  font-size: 32px;
+  color: var(--destaque);
+  display: block;
+  margin-bottom: 6px;
+}
+
+#upload-placeholder p {
+  font-size: 14px;
+  color: var(--texto-principal);
+}
+
+#upload-placeholder small {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.preview-img {
+  max-height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.btn-primario {
+  padding: 14px;
+  background: var(--destaque);
+  color: #0e0e0f;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn-primario:hover {
+  opacity: 0.9;
+}
+
+.btn-primario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sair {
+  background: none;
+  border: 1px solid var(--borda-sutil);
+  color: var(--texto-secundario);
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-sair:hover {
+  color: var(--texto-principal);
+  border-color: var(--texto-principal);
+}
+
+.msg-feedback {
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.msg-feedback.erro { color: var(--erro); }
+.msg-feedback.sucesso { color: var(--sucesso); }
+
+/* Lista de Obras Gerenciadas */
+.lista-obras-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.item-admin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--borda-sutil);
+}
+
+.item-admin img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+}
+
+.item-admin-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-admin-info h4 {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-admin-info span {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.btn-excluir {
+  background: none;
+  border: none;
+  color: var(--texto-secundario);
+  font-size: 18px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.btn-excluir:hover {
+  color: var(--erro);
+}
+
+@media (max-width: 768px) {
+  .painel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-admin {
+    padding: 22px 18px;
+  }
+}

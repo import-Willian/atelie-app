@@ -20,27 +20,23 @@ function limitarScroll(valor) {
   return Math.max(0, Math.min(valor, getMaxScroll()));
 }
 
-// 1. Preloader
 window.addEventListener('load', () => {
   const preloader = document.getElementById('preloader');
   const barra = document.getElementById('preloader-progresso');
-  barra.style.width = '100%';
-  setTimeout(() => preloader.classList.add('oculto'), 600);
+  if (barra) barra.style.width = '100%';
+  setTimeout(() => preloader?.classList.add('oculto'), 500);
 });
 
 window.addEventListener('resize', () => {
   scrollAlvo = limitarScroll(scrollAlvo);
 });
 
-// 2. Rodinha do mouse e Trackpad
 window.addEventListener('wheel', (e) => {
   if (menuMobileOverlay.classList.contains('aberto')) return;
-
   const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
   scrollAlvo = limitarScroll(scrollAlvo + delta * 1.25);
 }, { passive: true });
 
-// 3. Arrastar com Dedo (Touch) ou Mouse (Click & Drag)
 viewport.addEventListener('pointerdown', (e) => {
   arrastando = true;
   inicioX = e.clientX;
@@ -58,14 +54,12 @@ window.addEventListener('pointerup', () => {
   arrastando = false;
 });
 
-// 4. Teclado (Setas e ESC)
 window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') scrollAlvo = limitarScroll(scrollAlvo + 350);
   if (e.key === 'ArrowLeft') scrollAlvo = limitarScroll(scrollAlvo - 350);
   if (e.key === 'Escape') fecharMenuMobile();
 });
 
-// 5. Menu Hambúrguer Mobile
 btnMenuMobile.addEventListener('click', () => {
   const aberto = menuMobileOverlay.classList.toggle('aberto');
   btnMenuMobile.classList.toggle('aberto', aberto);
@@ -78,7 +72,6 @@ function fecharMenuMobile() {
   btnMenuMobile.setAttribute('aria-expanded', 'false');
 }
 
-// 6. Loop de Animação 60 FPS
 function animar() {
   scrollAtual += (scrollAlvo - scrollAtual) * suavidade;
   mural.style.transform = `translate3d(${-scrollAtual}px, 0, 0)`;

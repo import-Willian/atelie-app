@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e0e0f">
+  <title>Ateliê Admin — Livia Nicoly</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/img/pincel.png">
+  <link rel="shortcut icon" href="assets/img/pincel.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+  <header class="header-topo">
+    <a href="index.html" class="logo-artista" aria-label="Voltar ao site">
+      <img class="logo-header" src="assets/img/pincel.png" alt="Livia Nicoly">
+    </a>
+    <div class="header-direita">
+      <a href="galeria.html" class="nav-link">ver galeria</a>
+      <button id="btn-sair" class="btn-sair escondido">sair</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+
+    <!-- TELA 1: LOGIN EXCLUSIVO -->
+    <section id="tela-login" class="card-admin">
+      <h1 class="titulo-admin">Acesso ao Ateliê</h1>
+      <p class="desc-admin">Entre com seu e-mail e senha para publicar novas artes.</p>
+
+      <form id="form-login" class="form-admin">
+        <div class="campo">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required placeholder="seu@email.com">
+        </div>
+
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn-primario" id="btn-entrar">Entrar</button>
+        <p id="login-erro" class="msg-feedback erro"></p>
+      </form>
+    </section>
+
+    <!-- TELA 2: UPLOAD E GERENCIAMENTO -->
+    <section id="tela-painel" class="painel-grid escondido">
+
+      <div class="card-admin">
+        <h1 class="titulo-admin">Nova Ilustração</h1>
+        <p class="desc-admin">A imagem é otimizada automaticamente antes de ir para o site.</p>
+
+        <form id="form-obra" class="form-admin">
+          <label class="area-upload" for="obra-arquivo" id="area-upload">
+            <input type="file" id="obra-arquivo" accept="image/*" required hidden>
+            <img id="preview-img" class="preview-img escondido" alt="Pré-visualização">
+            <div id="upload-placeholder">
+              <span class="upload-icone">+</span>
+              <p>Toque para escolher o desenho</p>
+              <small>JPG, PNG ou WebP</small>
+            </div>
+          </label>
+
+          <div class="campo">
+            <label for="obra-titulo">Título da obra</label>
+            <input type="text" id="obra-titulo" required placeholder="Ex: O Dragão Chinês">
+          </div>
+
+          <div class="linha-dupla">
+            <div class="campo">
+              <label for="obra-ano">Ano</label>
+              <input type="number" id="obra-ano" required min="1990" max="2099">
+            </div>
+
+            <div class="campo">
+              <label for="obra-categoria">Categoria</label>
+              <select id="obra-categoria" required>
+                <option value="Digital">Digital</option>
+                <option value="Tradicional">Tradicional</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primario" id="btn-publicar">Publicar na Galeria</button>
+          <p id="upload-status" class="msg-feedback"></p>
+        </form>
+      </div>
+
+      <!-- LISTA DE OBRAS PUBLICADAS (PARA EXCLUIR SE PRECISAR) -->
+      <div class="card-admin">
+        <h2 class="titulo-admin">Obras Publicadas</h2>
+        <p class="desc-admin">Toque na lixeira para remover uma obra do site.</p>
+        <div id="lista-obras-admin" class="lista-obras-admin"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

@@ -1,218 +1,3 @@
-:root {
-  --bg-principal: #0e0e0f;
-  --bg-card: #161618;
-  --borda-sutil: rgba(255, 255, 255, 0.08);
-  --texto-principal: #f4f4f5;
-  --texto-secundario: #a1a1aa;
-  --destaque: #e08e6d;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-  width: 100%;
-  min-height: 100vh;
-  background-color: var(--bg-principal);
-  color: var(--texto-principal);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-/* Barra de rolagem discreta no tema escuro */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-principal);
-}
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-}
-
-/* =========================================
-   CABEÇALHO (Idêntico ao index.html)
-   ========================================= */
-.header-topo {
-  position: sticky;
-  top: 0;
-  z-index: 150;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24px 48px;
-  background: rgba(14, 14, 15, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--borda-sutil);
-}
-
-.logo-artista {
-  text-decoration: none;
-  color: var(--texto-principal);
-}
-
-.assinatura-texto {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.header-direita {
-  display: flex;
-  align-items: center;
-  gap: 36px;
-}
-
-.nav-desktop {
-  display: flex;
-  gap: 28px;
-}
-
-.nav-link {
-  text-decoration: none;
-  color: var(--texto-secundario);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  padding: 4px 0;
-  position: relative;
-  transition: color 0.25s ease;
-}
-
-.nav-link:hover,
-.nav-link.ativo {
-  color: var(--texto-principal);
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0%;
-  height: 1px;
-  background: var(--destaque);
-  transition: width 0.25s ease;
-}
-
-.nav-link:hover::after,
-.nav-link.ativo::after {
-  width: 100%;
-}
-
-.redes-sociais {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.redes-sociais a {
-  color: var(--texto-secundario);
-  display: flex;
-  transition: color 0.2s ease;
-}
-
-.redes-sociais a:hover {
-  color: var(--texto-principal);
-}
-
-/* Menu Mobile */
-.btn-menu-mobile {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 32px;
-  height: 32px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  z-index: 210;
-}
-
-.btn-menu-mobile span {
-  display: block;
-  width: 22px;
-  height: 1.5px;
-  background: var(--texto-principal);
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.btn-menu-mobile.aberto span:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
-}
-.btn-menu-mobile.aberto span:nth-child(2) {
-  opacity: 0;
-}
-.btn-menu-mobile.aberto span:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
-}
-
-.menu-mobile-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(14, 14, 15, 0.97);
-  backdrop-filter: blur(16px);
-  z-index: 140;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0.35s ease;
-}
-
-.menu-mobile-overlay.aberto {
-  opacity: 1;
-  visibility: visible;
-}
-
-.nav-mobile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-}
-
-.nav-link-mobile {
-  text-decoration: none;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  color: var(--texto-secundario);
-}
-
-.nav-link-mobile.ativo,
-.nav-link-mobile:hover {
-  color: var(--texto-principal);
-}
-
-.redes-mobile {
-  display: flex;
-  gap: 24px;
-}
-
-.redes-mobile a {
-  color: var(--destaque);
-  text-decoration: none;
-  font-size: 14px;
-}
-
-/* =========================================
-   LAYOUT DA PÁGINA WORKS (Inspirado na Ref.)
-   ========================================= */
 .container-works {
   max-width: 1520px;
   margin: 0 auto;
@@ -223,7 +8,6 @@ html, body {
   align-items: start;
 }
 
-/* Sidebar Fixa à Esquerda (Igual ao layout da Alena Webber) */
 .sidebar-works {
   position: sticky;
   top: 112px;
@@ -280,9 +64,7 @@ html, body {
   color: var(--destaque);
 }
 
-/* =========================================
-   GRADE MASONRY (Encaixe Perfeito)
-   ========================================= */
+/* Grade Masonry */
 .galeria-masonry {
   column-count: 3;
   column-gap: 20px;
@@ -304,7 +86,7 @@ html, body {
 
 .obra-item img {
   width: 100%;
-  height: auto; /* Mantém a proporção original do desenho sem cortar */
+  height: auto;
   display: block;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
@@ -314,11 +96,10 @@ html, body {
   filter: brightness(0.88);
 }
 
-/* Legenda sutil que aparece apenas ao passar o mouse */
 .obra-legenda {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 24px 18px 16px;
+  padding: 28px 18px 16px;
   background: linear-gradient(to top, rgba(14, 14, 15, 0.92) 0%, rgba(14, 14, 15, 0) 100%);
   opacity: 0;
   transform: translateY(6px);
@@ -329,6 +110,15 @@ html, body {
 .obra-item:hover .obra-legenda {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Em dispositivos touch sem hover, exibe a legenda discretamente */
+@media (hover: none) {
+  .obra-legenda {
+    opacity: 1;
+    transform: translateY(0);
+    padding: 24px 14px 12px;
+  }
 }
 
 .obra-legenda h3 {
@@ -344,9 +134,13 @@ html, body {
   letter-spacing: 0.03em;
 }
 
-/* =========================================
-   LIGHTBOX (Visualização Ampliada)
-   ========================================= */
+.estado-vazio {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  padding: 40px 0;
+}
+
+/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -418,13 +212,11 @@ html, body {
   margin-top: 2px;
 }
 
-/* =========================================
-   RESPONSIVIDADE (Tablet & Mobile)
-   ========================================= */
+/* Responsividade */
 @media (max-width: 1024px) {
   .container-works {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
     padding: 32px 24px 64px;
   }
 
@@ -453,75 +245,11 @@ html, body {
 }
 
 @media (max-width: 768px) {
-  .header-topo {
-    padding: 18px 20px;
-  }
-
-  .assinatura-texto {
-    font-size: 26px;
-  }
-
-  .nav-desktop {
-    display: none;
-  }
-
-  .btn-menu-mobile {
-    display: flex;
-  }
-
-  .header-direita {
-    gap: 16px;
+  .container-works {
+    padding: 24px 20px 60px;
   }
 
   .galeria-masonry {
-    column-count: 1; /* 1 coluna limpa no celular */
+    column-count: 1;
   }
-}
-
-.logo-header{
-    width: 3vw;
-}
-
-
-/* Preloader */
-.preloader {
-  position: fixed;
-  inset: 0;
-  background: var(--bg-principal);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.preloader.oculto {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.preloader-conteudo {
-  text-align: center;
-  width: 220px;
-}
-
-.preloader-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 26px;
-  color: var(--texto-principal);
-}
-
-.preloader-barra {
-  height: 2px;
-  background: rgba(255, 255, 255, 0.12);
-  margin-top: 14px;
-  overflow: hidden;
-}
-
-#preloader-progresso {
-  height: 100%;
-  width: 0%;
-  background: var(--destaque);
-  transition: width 0.3s ease;
 }
